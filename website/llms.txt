@@ -1,0 +1,28 @@
+# @retry-labs/flow
+
+> A zero-dependency SVG diagram library for system architecture, flowcharts, and data pipelines. Diagrams are authored in a small YAML-like DSL (the `.flow` format) and rendered in React, Vue, Angular, or plain HTML. The DSL is custom — it is NOT Mermaid — so read the authoring guide before generating diagrams.
+
+When generating `.flow` diagrams, follow the grammar in the DSL authoring guide exactly. Sections are `nodes:`, `edges:`, and optional `layers:`, `steps:`, `config:`. Edges use `->` (solid) and `..>` (dashed). Only `id` is required on a node. For sequence diagrams, put `type: sequence` on the first line.
+
+## DSL authoring guide (read this first)
+
+- [LLM.md — full DSL authoring guide](https://raw.githubusercontent.com/retry-labs/flow/main/packages/flow/LLM.md): Complete, self-contained reference — section grammar, the full node `kind` / `shape` / edge `kind` enums, styles, layouts, layers/steps, and `type: sequence`. Extracted from and verified against the parser.
+- [README.md](https://raw.githubusercontent.com/retry-labs/flow/main/packages/flow/README.md): Package overview, install, framework usage (React/Vue/Angular/HTML), and the DSL reference with an embedded cheat sheet.
+
+## Example diagrams (.flow source)
+
+- [Microservices request flow](https://retry-labs.github.io/flow/examples/microservices-request.flow): Client → gateway → service → cache + database.
+- [Process / decision flowchart](https://retry-labs.github.io/flow/examples/process-flowchart.flow): Start, decision diamond, branches, stop.
+- [Event-driven fan-out](https://retry-labs.github.io/flow/examples/event-driven-fanout.flow): Producer publishing to a bus with multiple consumers.
+- [Realtime streaming](https://retry-labs.github.io/flow/examples/realtime-streaming.flow): Stream ingestion and processing pipeline.
+- [CDN / origin](https://retry-labs.github.io/flow/examples/cdn-origin.flow): Edge cache in front of an origin.
+- [Auth / login](https://retry-labs.github.io/flow/examples/auth-login.flow): Authentication flow.
+- [Bounded context](https://retry-labs.github.io/flow/examples/bounded-context.flow): Domain-driven bounded-context map.
+- [Layered architecture](https://retry-labs.github.io/flow/examples/layered-architecture.flow): Layered system view using `layers:`.
+- [City 3D style](https://retry-labs.github.io/flow/examples/city-style-example.flow): Isometric `style: city` example.
+
+## Tools
+
+- [Live editor](https://retry-labs.github.io/flow/editor.html): Edit DSL and preview rendered diagrams in the browser.
+- [Showcase](https://retry-labs.github.io/flow/showcase.html): Searchable gallery of examples and styles.
+- [npm package](https://www.npmjs.com/package/@retry-labs/flow): Install via `npm install @retry-labs/flow`.
