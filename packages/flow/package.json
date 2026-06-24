@@ -1,6 +1,6 @@
 {
   "name": "@retry-labs/flow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A versatile diagramming library for system architecture and flow diagrams. Zero-dependency, works in React, Vue, Angular, or plain HTML.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -25,7 +25,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist",
+    "dist/**/*.js",
+    "dist/**/*.cjs",
+    "dist/**/*.mjs",
+    "dist/**/*.d.ts",
     "src",
     "README.md",
     "LICENSE"
