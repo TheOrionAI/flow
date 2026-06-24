@@ -627,6 +627,35 @@ function receives `(nodes, edges, opts)` and mutates each node's
 
 ## DSL Reference
 
+> **Authoring diagrams with an LLM or coding agent?** The DSL is a custom format —
+> models don't know it out of the box and will otherwise emit Mermaid. Paste the
+> cheat sheet below (or the full **[`LLM.md`](./LLM.md)** guide, which ships with the
+> package) into your prompt and any modern model will generate valid `.flow`.
+>
+> <details><summary><strong>LLM cheat sheet</strong> (click to expand)</summary>
+>
+> ```text
+> Flow DSL (NOT Mermaid). Sections: nodes:, edges:, optional layers:, steps:, config:.
+> Top-level scalars first: title:, style: (sleek|sketch|blueprint|city), layout: (dagre|force|radial).
+>
+> nodes:                              edges:
+>   - id: X, kind: K, label: "..."      - X -> Y, label: "..."     (-> solid, ..> dashed)
+>                                        - X -> Y, kind: error
+> kind ∈ service|store|cache|queue|actor|gateway|external|boundary|start|stop|
+>         decision|process|event|function|worker|loadbalancer|cdn|auth|monitor|
+>         bus|stream|firewall|mobile|image  (unknown kinds → plain box, OK)
+> shape override ∈ rect|square|circle|oval|diamond|hex|pill|cylinder|cloud|
+>         parallelogram|shield|tablet|trapezoid|chevron|document|folder|person
+> edge kind ∈ solid|dashed|dotted|error|async|bidir|bold|secure|warm
+> edge extras: label:"..", curve:(ortho|bezier), weight:N
+>
+> Rules: only `id` is required on a node. Quote any value with spaces/commas.
+> Unquoted values cannot contain spaces or commas. Omit x/y for auto-layout.
+> For sequence diagrams use `type: sequence` (Mermaid-like) on the first line.
+> ```
+>
+> </details>
+
 ```yaml
 # Optional canvas config
 config:
